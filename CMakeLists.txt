@@ -1,0 +1,57 @@
+cmake_minimum_required(VERSION 3.22)
+project(BrickStage LANGUAGES CXX C)
+set(CMAKE_CXX_STANDARD 17)
+if(BANKS)
+    include("${BANKS}/pages.cmake")
+    set(GAME_PAGES ${PAGES} "${BANKS}/dispatch.cpp")
+endif()
+if(USBANKS)
+    if(BANKS)
+        set_source_files_properties(native/runtime.cpp native/stage.cpp native/windows.cpp PROPERTIES COMPILE_DEFINITIONS BRICK_DUAL)
+    else()
+        set_source_files_properties(native/runtime.cpp native/menu.cpp PROPERTIES COMPILE_DEFINITIONS nextBlock=nextBlockUS)
+        set_source_files_properties(native/stage.cpp native/windows.cpp PROPERTIES COMPILE_DEFINITIONS BRICK_US_ONLY)
+    endif()
+    set(BANKS "${USBANKS}")
+    include("${BANKS}/pages.cmake")
+    list(APPEND GAME_PAGES ${PAGES} "${BANKS}/dispatch.cpp")
+endif()
+set_source_files_properties(${GAME_PAGES} PROPERTIES COMPILE_OPTIONS "-O1;-g0;-w")
+include(native/import/sources.cmake)
+set(GAME native/chart.cpp native/custom.cpp native/editor.cpp
+    ${IMPORT_SOURCES} native/awards.cpp native/awards_pages.cpp native/retro.cpp native/sync_page.cpp
+    native/runtime.cpp native/bridge.cpp native/wireless.cpp native/songs.cpp native/songs.folder.cpp
+    native/sound.cpp native/video.cpp native/geometry.cpp native/panels.cpp native/menu.cpp native/sync.cpp ${GAME_PAGES})
+
+file(GLOB RC_RUNTIME "${RC}/src/rcheevos/*.c" "${RC}/src/rapi/*.c")
+add_library(rcheevos STATIC ${RC_RUNTIME}
+    "${RC}/src/rc_client.c" "${RC}/src/rc_compat.c" "${RC}/src/rc_util.c" "${RC}/src/rc_version.c"
+    "${RC}/src/rhash/hash.c" "${RC}/src/rhash/hash_rom.c" "${RC}/src/rhash/md5.c")
+target_include_directories(rcheevos PUBLIC "${RC}/include")
+target_compile_definitions(rcheevos PUBLIC RC_HASH_NO_DISC RC_HASH_NO_ZIP RC_HASH_NO_ENCRYPTED RC_NO_THREADS)
+
+if(HEADLESS)
+    list(REMOVE_ITEM GAME native/runtime.cpp native/video.cpp ${GAME_PAGES})
+    add_library(headless STATIC ${GAME} tests/digest.cpp)
+    target_include_directories(headless PRIVATE native)
+    target_compile_options(headless PRIVATE -UNDEBUG)
+    target_link_libraries(headless PRIVATE rcheevos)
+    return()
+endif()
+
+if(WIN32)
+    enable_language(RC)
+    add_executable(BrickStage WIN32 native/windows.cpp native/lan.cpp native/windows.rc ${GAME})
+    # windres cannot take an include folder with a space in its path.
+    target_include_directories(BrickStage PRIVATE $<$<COMPILE_LANGUAGE:CXX>:${CMAKE_SOURCE_DIR}/native>)
+    target_compile_definitions(BrickStage PRIVATE BRICK_WINDOWS UNICODE _WIN32_WINNT=0x0A00)
+    target_link_options(BrickStage PRIVATE -static -municode -s)
+    set(ZLIB_LIBRARY z CACHE STRING "Static MinGW zlib archive")
+    target_link_libraries(BrickStage PRIVATE opengl32 gdi32 comdlg32 shell32 ole32 uuid winmm xinput1_4 ws2_32 iphlpapi bcrypt rcheevos winhttp crypt32 ${ZLIB_LIBRARY})
+    return()
+endif()
+
+add_library(stage SHARED native/stage.cpp ${GAME})
+target_include_directories(stage PRIVATE native)
+target_link_libraries(stage PRIVATE rcheevos z android log aaudio EGL GLESv3)
+target_link_options(stage PRIVATE "-Wl,-z,max-page-size=16384" "-Wl,-Bsymbolic-functions")

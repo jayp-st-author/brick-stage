@@ -1,0 +1,19 @@
+BRICKCHART 1
+id 54b2d3e501aa9801
+title Static Bloom
+artist Clockwork Coast
+charter demo-band
+year 2026
+genre 9
+tier 4
+start guitar
+length 2000
+license none
+source Original recording
+beat 0 1
+beat 500 0
+note guitar 0 500 1 0
+note guitar 1 500 1 0
+note guitar 2 500 1 0
+note guitar 3 500 1 0
+note vocals 2 499 1 0

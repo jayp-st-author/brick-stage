@@ -1,0 +1,18 @@
+BRICKCHART 1
+id 0123456789abcdef
+title Demo
+artist Tests
+charter -
+year 2026
+genre 9
+tier 2
+start guitar
+length 4000
+license none
+source Demo recording
+beat 0 1
+note guitar 0 100 1 0
+note guitar 1 100 1 0
+note guitar 2 100 1 0
+note guitar 3 100 1 0
+note vocals 3 100 4 0

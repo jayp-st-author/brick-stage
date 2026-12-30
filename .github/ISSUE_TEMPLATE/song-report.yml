@@ -1,0 +1,27 @@
+name: Report a song
+description: Report a rights or quality problem with a community song.
+title: "[Song report] "
+body:
+  - type: input
+    id: song
+    attributes:
+      label: Song folder name or link
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Problem
+      options:
+        - Rights or permission to share
+        - Broken download, chart or audio
+        - Other quality issue
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should we check?
+      description: Include evidence or steps to reproduce. This is public. Leave out personal details and copyrighted files.
+    validations:
+      required: true

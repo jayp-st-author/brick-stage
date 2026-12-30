@@ -1,0 +1,10 @@
+FFmpeg ATRAC3 and ATRAC3+ standalone decoder from PPSSPP
+https://github.com/hrydgard/ppsspp/tree/4f87cb7ac3a5a818ffbe026c3a9509a02e77e9bc/ext/at3_standalone
+LGPL 2.1 or later. See COPYING.LGPLv2.1 and the original file headers.
+
+Brick Stage changes, 2026-12-30
+compat.cpp disables emulator logging. mem.cpp uses platform aligned allocation.
+atrac3plusdsp.cpp selects the portable DSP implementation. atrac3.cpp uses
+thread-safe table initialization. Both decoders check context allocation.
+atrac3plusdec.cpp rejects incomplete stereo frames. get_bits.h enables the
+bounds-checked bitstream reader.

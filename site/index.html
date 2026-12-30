@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Brick Stage</title>
+    <link rel="icon" href="icon.png">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="site.js"></script>
+</head>
+<body>
+<header>
+    <img alt="" src="logo.png" width="52" height="40">
+    <h1>Brick Stage</h1>
+    <nav aria-label="Main">
+        <a href="#game">Download</a>
+        <a href="#songs">Songs</a>
+        <a href="#upload">Upload</a>
+        <a href="#rules">Rules</a>
+        <a id="source" hidden>Source code</a>
+    </nav>
+</header>
+<main>
+    <p>An unofficial port of LEGO Rock Band for Nintendo DS to Android and Windows. It needs your own game files.</p>
+    <section id="game">
+        <h2>Download</h2>
+        <p><a id="release" hidden>Latest version for Android and Windows</a><span id="soon">No version published yet.</span></p>
+        <table class="needs">
+            <tr><th scope="row">Required</th><td>LEGO Rock Band DS cartridge image (.nds), USA or Europe</td></tr>
+            <tr><th scope="row">Optional</th><td>Rock Band 3 DS cartridge image, USA (25 songs)</td></tr>
+            <tr><th scope="row">Optional</th><td>Rock Band Unplugged and its DLC, as readable files (47 songs)</td></tr>
+        </table>
+        <p>Android 12 or later, 64-bit. Windows 10 or later. No game files are included or linked here.</p>
+        <p class="shots">
+            <img alt="Upper screen: a guitarist on stage" src="stage.webp" width="640" height="360">
+            <img alt="Lower screen: the note highway" src="highway.webp" width="413" height="360">
+            <img alt="The song editor" src="editor.webp" width="512" height="448">
+        </p>
+    </section>
+    <section id="songs">
+        <h2>Songs</h2>
+        <p>In the game, open Options → Port settings → Get songs. You can also download the files here.</p>
+        <div class="filters">
+            <label>Search <input type="search" id="search" placeholder="Song, artist or charter"></label>
+            <label>Genre <select id="genre"><option value="">All</option></select></label>
+            <label>Difficulty <select id="tier"><option value="">All</option></select></label>
+        </div>
+        <p id="count" role="status">Loading songs…</p>
+        <table id="table" hidden>
+            <thead><tr><th>Song</th><th>Genre</th><th>Difficulty</th><th>Length</th><th>Charter</th><th>License</th><th>Files</th></tr></thead>
+            <tbody id="list"></tbody>
+        </table>
+        <button type="button" id="more" hidden>Show more</button>
+    </section>
+    <section id="upload">
+        <h2>Upload</h2>
+        <p id="availability">Uploads are not open yet.</p>
+        <a id="login" hidden>Sign in with GitHub</a>
+        <form hidden>
+            <label>Folder name<input id="slug" maxlength="60" required placeholder="my-song" pattern="[a-z0-9]+(-[a-z0-9]+)*"></label>
+            <p>Use lowercase letters, digits and single hyphens.</p>
+            <label>Chart and optional audio<input type="file" multiple required id="files" accept=".brickchart,.ogg"></label>
+            <p>Choose song.brickchart (2 MB max) and up to five Vorbis files (4 MB each). Name them backing, drums, bass, guitar or vocals with the .ogg extension.</p>
+            <p>Match the longest audio file to the chart within one second. Include a source unless the license is “own”.</p>
+            <p id="preview" role="status"></p>
+            <label class="confirm"><input type="checkbox" required>I can share these files publicly under the license in the chart.</label>
+            <label class="confirm"><input type="checkbox" required id="robot" aria-describedby="verification">I'm not a robot</label>
+            <p id="verification" role="status">Select files first. Verification runs on this device.</p>
+            <button id="submit" disabled>Submit for review</button>
+            <button type="button" id="logout">Sign out</button>
+        </form>
+        <p role="status" id="result"></p>
+    </section>
+    <section id="rules">
+        <h2>Sharing rules</h2>
+        <p>Only share music you made or have a license to share. Include the source and credit the creator.</p>
+        <p>Otherwise, share only the chart with license “none”. For an official song, submit only a list of changes.</p>
+        <p>Submissions are public on GitHub. A reviewer approves each song before it appears here.</p>
+        <p>Rights or quality problem? Open a <a id="report">song report</a> in the project’s GitHub Issues with the folder name and the problem.</p>
+    </section>
+</main>
+</body>
+</html>

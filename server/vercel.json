@@ -1,0 +1,5 @@
+{
+    "functions": {
+        "api/upload.mjs": { "maxDuration": 300 }
+    }
+}

@@ -1,0 +1,26 @@
+*.nds
+*.sav
+*.extra
+*.packet
+*.apk
+*.idsig
+*.jks
+*.p12
+build/
+.work/
+__pycache__/
+BrickStage-Windows/
+# Game data and anything made from it never enters the repository.
+*.iso
+*.zip
+*.atm
+*.edat
+*.at3
+*.bricksongs
+*.rgb
+*.exe
+*.o
+Games to import songs from/
+# Private notes for local agents
+CLAUDE.local.md
+node_modules/

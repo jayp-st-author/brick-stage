@@ -1,0 +1,7 @@
+Unmodified single-file decoders. Each file includes its license at the end.
+Use the public domain alternative (or the accompanying MIT license).
+
+dr_mp3.h and dr_wav.h
+https://github.com/mackron/dr_libs/tree/dfbebc36e7a17a0f9511798c1bd77d96f0e74413
+stb_vorbis.c
+https://github.com/nothings/stb/tree/21866938dc8288aec83f31bb02e655a0d3847cd7
