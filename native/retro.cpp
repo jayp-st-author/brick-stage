@@ -289,6 +289,7 @@ static void init(const GameData& g) {
     if(!rc_hash_generate(hash,RC_CONSOLE_NINTENDO_DS,&it))hash[0]=0;
     rc_hash_destroy_iterator(&it);
     show(Check,"Check this cartridge before signing in.");
+    changed=false; // Shown on its page. A launch is not news.
 }
 
 static void check() {
@@ -369,7 +370,7 @@ void populate(menu::Page& page) {
         page.rows.push_back({"Sign out","Remove this device's saved login.",[refresh]{
             menu::confirm("Sign out of RetroAchievements?",[refresh]{
                 init(*memory);
-                forgetToken=true;
+                forgetToken=changed=true;
                 refresh();
             });
         }});

@@ -83,6 +83,7 @@ int main(int argc,char** argv) {
     g.songs=&custom;
     g.usa=g.image[15]=='E';
     init(g);
+    assert(screen==Check && !changed);
     const char* expected=g.image[15]=='E'?"cd39b46786f48933fc468e8236fe478f":"e340386284d78e2f558a2a00c155dd84";
     assert(!strcmp(hash,expected));
     assert(!rc_client_get_hardcore_enabled(client));
